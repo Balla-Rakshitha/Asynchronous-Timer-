@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asynchronous Timer with Callback</title>
+</head>
+<body>
+
+  <h2>Asynchronous Timer Callback Demo</h2>
+
+  <script>
+    // Step 1: Define the timer function
+    function timer(duration, onComplete) {
+      setTimeout(() => {
+        const message = `Timer of ${duration} ms finished`;
+        onComplete(message);   // Calling the callback with message
+      }, duration);
+    }
+
+    // Step 2: Define the callback function
+    function handleComplete(msg) {
+      console.log(msg);
+    }
+
+    // Step 3: Call the timer function
+    timer(2000, handleComplete);   // 2-second timer
+  </script>
+
+</body>
+</html>
